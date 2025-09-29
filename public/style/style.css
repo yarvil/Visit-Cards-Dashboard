@@ -1,24 +1,158 @@
 body {
+  height: 100vh;
   font-family: sans-serif;
-  margin: auto;
+  background: #07aeea;
+  background-image: linear-gradient(
+    90deg,
+    rgba(7, 174, 234, 1) 0%,
+    rgba(43, 246, 152, 1) 100%
+  );
+  background-size: cover;
+}
+
+.container {
   max-width: 1280px;
+  margin-inline: auto;
 }
 
-.navbar {
-  background-color: #313236;
-  border-radius: 2px;
-  max-width: 800px;
+.header {
+  padding: 10px 15px;
+  background-color: #1b1b1b;
+  border-bottom: 1px solid rgb(0, 0, 0, 0.35);
+  box-shadow: 0px 10px 20px 0px rgb(0, 0, 0, 0.2);
+}
+.header__logotype {
+  width: 245px;
+}
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.navbar a {
-  color: #aaa;
-  display: inline-block;
-  font-size: 15px;
-  padding: 10px;
+.btn {
+  border-radius: 5px;
+  border: none;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  padding: 10px 20px;
 }
 
-.navbar a:hover {
-  color: #ffffff;
+.header__btn {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
+.btn--green {
+  color: white;
+  font-size: 18px;
+  background-color: #198754;
+  transition: 0.4s ease;
+}
+
+.btn--green:hover {
+  background-color: #146c43;
+}
+
+.btn--blue {
+  color: white;
+  font-size: 18px;
+  background-color: #22439c;
+  transition: 0.4s ease;
+}
+
+.btn--blue:hover {
+  background-color: #193c87;
+}
+
+.filter {
+  padding: 10px 15px;
+  background-color: rgba(0, 0, 0, 0.43);
+}
+
+.filter__form {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.filter__field {
+  width: 100px;
+  transition: 0.5s ease;
+  font-size: 18px;
+}
+
+.field {
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid color(srgb 0 0 0 / 0.25);
+  outline: none;
+}
+
+.filter__field:focus {
+  box-shadow: 0px 0px 10px rgb(0 255 243);
+  width: 200px;
+}
+
+.filter__select {
+  border-radius: 5px;
+  padding: 5px 10px;
+  outline: none;
+}
+
+.filter__select:focus {
+  box-shadow: 0px 0px 10px rgb(0 255 243);
+}
+
+.dashboard__container {
+  margin-top: 30px;
+  border-radius: 15px;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.47);
+}
+
+.dashboard__title {
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+.visit-cards {
+  padding: 20px;
+  display: grid;
+  grid-auto-rows: 200px;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+}
+
+.card {
+  border: 1px solid #1b1b1b;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.card {
+}
+
+.patient-info {
+  display: flex;
+  gap: 15px;
+}
+
+.doctor-info {
+  display: flex;
+  gap: 20px;
+}
+
+/* input:focus {
+  border-radius: 5px;
+  border: 1px solid color(srgb 0 0 0 / 0.25);
+  font-size: 18px;
+  width: 200px;
+  outline: none;
+} */
+[hidden] {
+  display: none;
+}
