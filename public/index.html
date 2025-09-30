@@ -21,7 +21,7 @@
             d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
         </svg>
         Вхід</button>
-      <button class=" btn header__btn btn-new-visit btn--blue" hidden>
+      <button class=" btn header__btn btn-new-visit btn--blue">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-pencil-square"
           viewBox="0 0 16 16">
           <path
@@ -30,40 +30,252 @@
             d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
         </svg>Створити візит</button>
   </header>
-  <section class="filter">
-    <div class="container">
-      <form class="filter__form">
-        <input class="filter__field field" type="search" name="search" id="" placeholder="Пошук...">
-        <select class="filter__select filter__select--status" name=status>
-          <option value="">Статус візиту:</option>
-          <hr />
-          <option value="open">Відкритий</option>
-          <option value="closed">Закритий</option>
-        </select>
-        <select class="filter__select filter__select--status" name=status>
-          <option value="">Терміновість візиту:</option>
-          <hr />
-          <option value="high">Високий</option>
-          <option value="normal">Середній</option>
-          <option value="low">Низкий</option>
-        </select>
-      </form>
+
+  <template id="modal-template">
+    <div class="modal">
+      <div class="modal__body">
+        <form class="modal__form">
+          <select class="modal__select" name="doctor">
+            <option value="">Оберіть лікаря:</option>
+            <hr />
+            <option value="therapist">Терапевт</option>
+            <option value="cardiologist">Кардіолог</option>
+            <option value="dentist">Стоматолог</option>
+          </select>
+          <label>Мета візиту: <input class="modal__field" type="text" name="purpose"></label>
+          <label for="description">Короткий опис візиту:</label>
+
+          <textarea id="description" class="modal__visit-desc" name="description"></textarea>
+          <select class="modal__select modal__select--status" name=status>
+            <option value="">Терміновість візиту:</option>
+            <hr />
+            <option value="high">Невідкладна</option>
+            <option value="normal">Пріоритетна</option>
+            <option value="low">Звичайна</option>
+          </select>
+          <label>Прізвище, імʼя, по-батькові: <input class="modal__field" type="text" name="fullname"></label>
+        </form>
+
+        <button class="modal__close-btn">
+          <svg class="modal__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            class="bi bi-x-lg" viewBox="0 0 16 16">
+            <path
+              d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+          </svg>
+        </button>
+      </div>
     </div>
-  </section>
+  </template>
+
+
   <section class="dashboard">
+    <div class="filter">
+      <div class="container">
+        <form class="filter__form">
+          <input class="filter__field field" type="search" name="search" id="" placeholder="Пошук...">
+          <select class="filter__select filter__select--status" name=status>
+            <option value="">Статус візиту:</option>
+            <hr />
+            <option value="open">Відкритий</option>
+            <option value="closed">Закритий</option>
+          </select>
+          <select class="filter__select filter__select--status" name=status>
+            <option value="">Терміновість візиту:</option>
+            <hr />
+            <option value="high">Невідкладна</option>
+            <option value="normal">Пріоритетна</option>
+            <option value="low">Звичайна</option>
+          </select>
+        </form>
+      </div>
+    </div>
     <div class="container dashboard__container">
       <h2 class="dashboard__title">Будь лазка, увійдіть до системи</h2>
       <div class="visit-cards">
         <div class="card">
-          <div class="patient-info">
-            <h4 class="patient-info__title">Пацієнт:</h4>
-            <p class="patient-info__lastname">Іванов</p>
-            <p class="patient-info__firstname">Іван</p>
-            <p class="patient-info__surname">Іванович</p>
+          <button class="card__close-btn">
+            <svg class="card__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+            </svg>
+          </button>
+          <div class="card__main card__grid">
+            <span class="card__label">Пацієнт:</span>
+            <span class="card__value card__value--patient">Іванов Іван Іванович</span>
+            <span class="card__label">Лікар:</span>
+            <span class="card__value card__value--doctor">Терапевт</span>
           </div>
-          <div class="doctor-info">
-            <h4 class="doctor-title">Лікар:</h4>
-            <p class="doctor-role">Терапевт</p>
+          <div hidden class="card__grid card__details">
+            <span class="card__label">Мета візиту:</span>
+            <span class="card__value card__value--purpose">Консультація.</span>
+            <span class="card__label">Опис візиту:</span>
+            <span class="card__value card__value--description">Болить живіт. Болить голова. Болить нога. Болить спина.
+              Потрібен
+              рентген. Потрібні пігулки.</span>
+            <span class="card__label">Терміновість:</span>
+            <span class="card__value card__value--priority">Звичайна</span>
+          </div>
+          <div class="card__divider"></div>
+          <div class="card__actions">
+            <button class="btn card__btn--toggle btn--blue">Показати більше</button>
+            <button class="btn card__btn--edit btn--yellow">Редагувати</button>
+          </div>
+        </div>
+        <div class="card">
+          <button class="card__close-btn">
+            <svg class="card__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+            </svg>
+          </button>
+          <div class="card__main card__grid">
+            <span class="card__label">Пацієнт:</span>
+            <span class="card__value card__value--patient">Іванов Іван Іванович</span>
+            <span class="card__label">Лікар:</span>
+            <span class="card__value card__value--doctor">Терапевт</span>
+          </div>
+          <div class="card__grid card__details">
+            <span class="card__label">Мета візиту:</span>
+            <span class="card__value card__value--purpose">Консультація.</span>
+            <span class="card__label">Опис візиту:</span>
+            <span class="card__value card__value--description">Болить живіт. Болить голова. Болить нога. Болить спина.
+              Потрібен
+              рентген. Потрібні пігулки.</span>
+            <span class="card__label">Терміновість:</span>
+            <span class="card__value card__value--priority">Звичайна</span>
+            <span class="card__label">Вік:</span>
+            <span class="card__value card__value--age">28</span>
+          </div>
+          <div class="card__divider"></div>
+          <div class="card__actions">
+            <button class="btn card__btn--toggle btn--blue">Сховати деталі</button>
+            <button class="btn card__btn--edit btn--yellow">Редагувати</button>
+          </div>
+        </div>
+        <div class="card">
+          <button class="card__close-btn">
+            <svg class="card__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+            </svg>
+          </button>
+          <div class="card__main card__grid">
+            <span class="card__label">Пацієнт:</span>
+            <span class="card__value card__value--patient">Іванов Іван Іванович</span>
+            <span class="card__label">Лікар:</span>
+            <span class="card__value card__value--doctor">Кардіолог</span>
+          </div>
+          <div hidden class="card__grid card__details">
+            <span class="card__label">Мета візиту:</span>
+            <span class="card__value card__value--purpose">Консультація.</span>
+            <span class="card__label">Опис візиту:</span>
+            <span class="card__value card__value--description">Болить живіт. Болить голова. Болить нога. Болить спина.
+              Потрібен
+              рентген. Потрібні пігулки.</span>
+            <span class="card__label">Терміновість:</span>
+            <span class="card__value card__value--priority">Звичайна</span>
+          </div>
+          <div class="card__divider"></div>
+          <div class="card__actions">
+            <button class="btn card__btn--toggle btn--blue">Показати більше</button>
+            <button class="btn card__btn--edit btn--yellow">Редагувати</button>
+          </div>
+        </div>
+        <div class="card">
+          <button class="card__close-btn">
+            <svg class="card__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+            </svg>
+          </button>
+          <div class="card__main card__grid">
+            <span class="card__label">Пацієнт:</span>
+            <span class="card__value card__value--patient">Іванов Іван Іванович</span>
+            <span class="card__label">Лікар:</span>
+            <span class="card__value card__value--doctor">Кардіолог</span>
+          </div>
+          <div class="card__grid card__details">
+            <span class="card__label">Мета візиту:</span>
+            <span class="card__value card__value--purpose">Консультація</span>
+            <span class="card__label">Опис візиту:</span>
+            <span class="card__value card__value--description">Болить серце</span>
+            <span class="card__label">Терміновість:</span>
+            <span class="card__value card__value--priority">Невідкладна</span>
+            <span class="card__label">Тиск:</span>
+            <span class="card__value card__value--pressure">190/70</span>
+            <span class="card__label">Індекс маси тіла:</span>
+            <span class="card__value card__value--imt">27</span>
+            <span class="card__label">Артеріальні захворювання:</span>
+            <span class="card__value card__value--imt">Відсутні</span>
+          </div>
+          <div class="card__divider"></div>
+          <div class="card__actions">
+            <button class="btn card__btn--toggle btn--blue">Сховати деталі</button>
+            <button class="btn card__btn--edit btn--yellow">Редагувати</button>
+          </div>
+        </div>
+        <div class="card">
+          <button class="card__close-btn">
+            <svg class="card__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+            </svg>
+          </button>
+          <div class="card__main card__grid">
+            <span class="card__label">Пацієнт:</span>
+            <span class="card__value card__value--patient">Іванов Іван Іванович</span>
+            <span class="card__label">Лікар:</span>
+            <span class="card__value card__value--doctor">Стоматолог</span>
+          </div>
+          <div hidden class="card__grid card__details">
+            <span class="card__label">Мета візиту:</span>
+            <span class="card__value card__value--purpose">Консультація.</span>
+            <span class="card__label">Опис візиту:</span>
+            <span class="card__value card__value--description">Болить живіт. Болить голова. Болить нога. Болить спина.
+              Потрібен
+              рентген. Потрібні пігулки.</span>
+            <span class="card__label">Терміновість:</span>
+            <span class="card__value card__value--priority">Звичайна</span>
+          </div>
+          <div class="card__divider"></div>
+          <div class="card__actions">
+            <button class="btn card__btn--toggle btn--blue">Показати більше</button>
+            <button class="btn card__btn--edit btn--yellow">Редагувати</button>
+          </div>
+        </div>
+        <div class="card">
+          <button class="card__close-btn">
+            <svg class="card__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+            </svg>
+          </button>
+          <div class="card__main card__grid">
+            <span class="card__label">Пацієнт:</span>
+            <span class="card__value card__value--patient">Іванов Іван Іванович</span>
+            <span class="card__label">Лікар:</span>
+            <span class="card__value card__value--doctor">Стоматолог</span>
+          </div>
+          <div class="card__grid card__details">
+            <span class="card__label">Мета візиту:</span>
+            <span class="card__value card__value--purpose">Заміна пломби</span>
+            <span class="card__label">Опис візиту:</span>
+            <span class="card__value card__value--description">Болить зуб</span>
+            <span class="card__label">Терміновість:</span>
+            <span class="card__value card__value--priority">Звичайна</span>
+            <span class="card__label">Дата останнього візиту:</span>
+            <span class="card__value card__value--date">21.06.2025</span>
+          </div>
+          <div class="card__divider"></div>
+          <div class="card__actions">
+            <button class="btn card__btn--toggle btn--blue">Сховати деталі</button>
+            <button class="btn card__btn--edit btn--yellow">Редагувати</button>
           </div>
         </div>
       </div>
