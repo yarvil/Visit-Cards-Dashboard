@@ -55,15 +55,12 @@
           </select>
           <label>Прізвище, імʼя, по-батькові: <input class="modal__field" type="text" name="fullname"></label>
         </form>
-
-        <button class="modal__close-btn">
-          <svg class="modal__close-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-            class="bi bi-x-lg" viewBox="0 0 16 16">
-            <path
-              d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-          </svg>
-        </button>
+        <div class="modal__actions">
+          <button class="btn card__btn--toggle btn--blue">Cтворити</button>
+          <button class="btn card__btn--edit btn--red">Закрити</button>
+        </div>
       </div>
+    </div>
     </div>
   </template>
 
@@ -281,7 +278,7 @@
       </div>
     </div>
   </section>
-  <script src="./main.js"></script>
+  <script type="module" src="./main.js"></script>
 </body>
 
 </html>
