@@ -324,14 +324,13 @@ select:focus {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5); /* напівпрозорий чорний */
+  background: rgba(0,0,0,0.5);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
 }
 
-/* Вміст модалки */
 .modal__content {
   background-image: linear-gradient(
     150deg,
@@ -348,13 +347,11 @@ select:focus {
   animation: fadeIn 0.3s ease-out;
 }
 
-/* Анімація появи */
 @keyframes fadeIn {
   from {opacity: 0; transform: translateY(-20px);}
   to {opacity: 1; transform: translateY(0);}
 }
 
-/* Кнопка закриття */
 .modal__close-btn {
   position: absolute;
   top: 10px;
@@ -367,7 +364,6 @@ select:focus {
   color: #333;
 }
 
-/* Заголовок модалки */
 .modal__content h2 {
   margin-bottom: 20px;
   font-size: 22px;
@@ -375,14 +371,12 @@ select:focus {
   color: #333;
 }
 
-/* Форми */
 .modal__content form {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-/* Поля вводу */
 .modal__content input[type="email"],
 .modal__content input[type="password"] {
   padding: 10px 12px;
@@ -399,7 +393,6 @@ select:focus {
   outline: none;
 }
 
-/* Кнопка входу */
 .modal__actions button[type="submit"] {
   background-color: #4CAF50;
   color: #fff;

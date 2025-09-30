@@ -10,13 +10,12 @@ export default class Modal {
 
     this.modalElement = document.querySelector(".modal");
 
-    // кнопка закриття
+
     const closeBtn = this.modalElement.querySelector(".modal__close-btn");
     if (closeBtn) {
       closeBtn.addEventListener("click", () => this.close());
     }
-
-    // клік поза контентом (оверлей)
+    
     this.modalElement.addEventListener("click", (e) => {
       if (e.target === this.modalElement) {
         this.close();
