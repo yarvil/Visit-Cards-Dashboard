@@ -1,11 +1,10 @@
 export default class Requests {
   constructor(baseURL, endpoint) {
     this.baseURL = baseURL;
-    this.endpoint = endpoint;
   }
 
   async loginRequest() {
-    await fetch(`${this.baseURL}/${this.endpoint}`, {
+    await fetch(`${this.baseURL}/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

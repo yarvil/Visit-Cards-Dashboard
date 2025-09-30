@@ -31,6 +31,28 @@
         </svg>Створити візит</button>
   </header>
 
+  <template id="login-modal-template">
+    <div class="modal">
+      <div class="modal__content">
+        <button class="modal__close-btn">&times;</button>
+        <h2>Вхід</h2>
+        <form class="login-form" id="login-form">
+          <label>
+            Email:
+            <input class="modal__field" type="email" id="login-email" required />
+          </label>
+          <label>
+            Пароль:
+            <input class="modal__field" type="password" id="login-password" required />
+          </label>
+          <div class="modal__actions">
+            <button type="submit" class="btn-login">Увійти</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </template>
+
   <template id="modal-template">
     <div class="modal">
       <div class="modal__body">
