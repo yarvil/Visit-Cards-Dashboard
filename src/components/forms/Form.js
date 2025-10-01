@@ -1,6 +1,6 @@
 export default class Form {
-  constructor(id) {
-    this.form = document.getElementById(id);
+  constructor() {
+    this.form = document.createElement("form");
   }
   serialize() {
     const formData = new FormData(this.form);
@@ -14,5 +14,9 @@ export default class Form {
       const dataForm = this.serialize();
       callback(dataForm);
     });
+  }
+
+  getForm() {
+    return this.form;
   }
 }

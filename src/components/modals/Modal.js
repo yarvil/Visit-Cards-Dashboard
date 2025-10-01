@@ -1,33 +1,39 @@
 export default class Modal {
-  constructor(templateId) {
-    this.template = document.querySelector(templateId);
-    this.modalElement = null;
-  }
+  constructor() {
+    this.modal = document.createElement("div");
+    this.modal.classList.add("modal");
 
-  open() {
-    document.body.style.overflow = "hidden";
-    const modalClone = this.template.content.cloneNode(true);
-    document.body.appendChild(modalClone);
+    this.content = document.createElement("div");
+    this.content.classList.add("modal__content");
 
-    this.modalElement = document.querySelector(".modal");
+    this.closeBtn = document.createElement("button");
+    this.closeBtn.classList.add("modal__close");
+    this.closeBtn.innerHTML = "&times;";
 
-    const closeBtn = this.modalElement.querySelector(".modal__close");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => this.close());
-    }
+    this.content.append(this.closeBtn);
+    this.modal.append(this.content);
+    document.body.append(this.modal);
 
-    this.modalElement.addEventListener("click", (e) => {
-      if (e.target === this.modalElement) {
+    this.closeBtn.addEventListener("click", () => this.close());
+    this.modal.addEventListener("click", (e) => {
+      if (e.target === this.modal) {
         this.close();
       }
     });
   }
 
+  open() {
+    document.body.style.overflow = "";
+    this.modal.classList.add("modal--active");
+  }
+
   close() {
-    if (this.modalElement) {
-      document.body.style.overflow = "";
-      this.modalElement.remove();
-      this.modalElement = null;
-    }
+    document.body.style.overflow = "";
+    this.modal.classList.remove("modal--active");
+  }
+
+  setContent(data) {
+    this.content.innerHTML = "";
+    this.content.append(data);
   }
 }

@@ -6,6 +6,8 @@ export default class Auth {
     this.loginBtn = document.getElementById("btn-login");
     this.newVisitBtn = document.getElementById("btn-new-visit");
     this.logoutBtn = document.getElementById("btn-logout");
+
+    document.addEventListener("DOMContentLoaded", () => this.check());
   }
 
   check() {

@@ -22,7 +22,7 @@
               d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
           </svg>
           Вхід</button>
-        <button id="btn-new-visit" class=" btn header__btn btn--blue">
+        <button hidden id="btn-new-visit" class=" btn header__btn btn--blue">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-pencil-square"
             viewBox="0 0 16 16">
             <path
@@ -64,28 +64,27 @@
   </template>
 
   <template id="modal-template">
-    <div class="modal">
+    <div class="modal ">
       <div class="modal__content">
         <form class="modal__form">
-          <select class="modal__select" name="doctor">
+          <select class="modal__select" name="doctor" required>
             <option value="">Оберіть лікаря:</option>
             <hr />
             <option value="therapist">Терапевт</option>
             <option value="cardiologist">Кардіолог</option>
             <option value="dentist">Стоматолог</option>
           </select>
-          <label>Мета візиту: <input class="modal__field" type="text" name="purpose"></label>
+          <label>Мета візиту: <input class="modal__field" type="text" name="purpose" required></label>
           <label for="description">Короткий опис візиту:</label>
-
           <textarea id="description" class="modal__visit-desc" name="description"></textarea>
-          <select class="modal__select modal__select--status" name=status>
+          <select class="modal__select modal__select--status" name=status required>
             <option value="">Терміновість візиту:</option>
             <hr />
             <option value="high">Невідкладна</option>
             <option value="normal">Пріоритетна</option>
             <option value="low">Звичайна</option>
           </select>
-          <label>Прізвище, імʼя, по-батькові: <input class="modal__field" type="text" name="fullname"></label>
+          <label>Прізвище, імʼя, по-батькові: <input class="modal__field" type="text" name="fullname" required></label>
         </form>
         <div class="modal__actions">
           <button type="submit" class="btn modal__create-btn btn--blue">Cтворити</button>
