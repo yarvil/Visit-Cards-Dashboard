@@ -23,7 +23,7 @@ const loginBtn = document.querySelector("#btn-login");
 //? Создаємо екземпляри класів
 const api = new Api();
 const loginModal = new Modal(); //? Модальне вікно
-const auth = new Auth(loginModal); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
+const auth = new Auth(loginModal, api); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
 
 //? Обробник подій вішаємо на кнопку логіна.
 
@@ -39,6 +39,10 @@ loginBtn.addEventListener("click", () => {
       .then((token) => {
         if (token) {
           auth.check();
+
+          api.getCards()
+          .then(cards => cards.forEach(card => auth.renderCard(card)))
+          .catch(err => console.error(err));
         }
       })
       .catch((err) => {
@@ -56,6 +60,7 @@ logoutBtn.addEventListener("click", () => {
 
 const filterCards = new Filter(".cards");
 console.log(filterCards);
+
 
 
 const visitOn = document.querySelector('#btn-new-visit');
@@ -79,4 +84,19 @@ visitOn.addEventListener('click', () => {
 
     visitModal.close();
   });
+
+  async function loadCards() {
+  try {
+    const cards = await api.getCards();
+    cards.forEach((card) => auth.renderCard(card));
+  } catch (err) {
+    console.error("Помилка при завантаженні карток:", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem("token")) {
+    loadCards();
+  }
+});
 });
