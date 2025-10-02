@@ -9,6 +9,7 @@ import LoginForm from "../src/components/forms/LoginForm.js";
 import Auth from "../src/helpers/Auth.js";
 import FilterForm from "../src/components/forms/FilterForm.js";
 import Filter from "../src/components/filters/Filter.js";
+import VisitForm from "../src/components/forms/VisitForm.js";
 
 const dnd = new DragAndDrop(".visit-cards", ".card").init(); //DragAndDrop ініціалізація
 
@@ -55,3 +56,27 @@ logoutBtn.addEventListener("click", () => {
 
 const filterCards = new Filter(".cards");
 console.log(filterCards);
+
+
+const visitOn = document.querySelector('#btn-new-visit');
+
+const visitModal = new Modal();
+
+visitOn.addEventListener('click', () => {
+  const visitForm = new VisitForm();
+
+  visitModal.setContent(visitForm.getForm());
+  visitModal.open();
+
+  visitForm.setSubmitCallback((cardData) => {
+    api.createCard(cardData)
+      .then((data) => {
+        if (data) {
+          auth.renderCard(data);
+        }
+      })
+      .catch((err) => alert(err.message));
+
+    visitModal.close();
+  });
+});
