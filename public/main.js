@@ -1,6 +1,6 @@
 "use strict";
 
-import { API_URL } from "../src/constants/api.js";
+import Api, { API_URL } from "../src/constants/api.js";
 import Modal from "../src/components/modals/Modal.js";
 import DragAndDrop from "../src/helpers/DragAndDrop.js";
 import Requests from "../src/helpers/Requests.js";
@@ -18,7 +18,7 @@ const logoutBtn = document.querySelector("#btn-logout");
 const loginBtn = document.querySelector("#btn-login");
 
 //? Создаємо екземпляри класів
-const requests = new Requests(API_URL); //? Запит на сервер при логіні, отримуємо ТОКЕН користувача
+const api = new Api();
 const loginModal = new Modal(); //? Модальне вікно
 const auth = new Auth(loginModal); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
 
@@ -31,7 +31,7 @@ loginBtn.addEventListener("click", () => {
 
   //? Викликаємо метод handleSubmit нашої форми, яка збирає дані з форми та передає до екземпляру requests, який в свою чергу передає дані на сервер, після чого отримує відповідь. Якщо відповідь позитивна (ми отримали ТОКЕН), він зберігає ТОКЕН в localStorage та передає ТОКЕН до екземпляру auth.check() який сховає кнопку "Увійти", та покаже кнопки "Створити візит" та "Вийти".
   loginForm.handleSubmit((formData) => {
-    requests
+    api
       .login(formData)
       .then((token) => {
         if (token) {
