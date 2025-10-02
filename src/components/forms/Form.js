@@ -1,6 +1,8 @@
 export default class Form {
-  constructor() {
-    this.form = document.createElement("form");
+  constructor(selector) {
+    this.form = selector
+      ? document.querySelector(selector)
+      : document.createElement("form");
   }
   serialize() {
     const formData = new FormData(this.form);

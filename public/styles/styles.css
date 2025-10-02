@@ -46,10 +46,12 @@ body {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  padding: 10px 20px;
+  padding: 10px 15px;
+  font-size: 16px;
 }
 
 .header__btn {
+  font-size: 18px;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -57,7 +59,6 @@ body {
 
 .btn--green {
   color: white;
-  font-size: 18px;
   background-color: rgb(20, 108, 67);
   transition: 0.4s ease;
 }
@@ -68,7 +69,6 @@ body {
 
 .btn--blue {
   color: white;
-  font-size: 18px;
   background-color: rgb(34, 67, 156);
   transition: 0.4s ease;
 }
@@ -79,7 +79,6 @@ body {
 
 .btn--yellow {
   color: rgb(22, 22, 22);
-  font-size: 18px;
   transition: 0.4s ease;
   background-color: rgb(255, 193, 7);
 }
@@ -89,7 +88,6 @@ body {
 }
 .btn--red {
   color: rgb(255, 255, 255);
-  font-size: 18px;
   transition: 0.4s ease;
   background-color: rgb(209, 36, 36);
 }
@@ -258,13 +256,13 @@ select:focus {
   display: flex;
 }
 
-.modal__content {
+.modal__wrapper {
   background-image: linear-gradient(
     150deg,
     rgb(132 175 139) 0%,
     rgb(142 224 255) 100%
   );
-  padding: 25px 30px;
+  padding: 35px 30px;
   border-radius: 10px;
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
   min-width: 320px;
