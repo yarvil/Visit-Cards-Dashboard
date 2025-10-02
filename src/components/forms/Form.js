@@ -12,6 +12,8 @@ export default class Form {
     this.form.addEventListener("submit", (e) => {
       e.preventDefault();
       const dataForm = this.serialize();
+      console.log(dataForm);
+
       callback(dataForm);
     });
   }

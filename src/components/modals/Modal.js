@@ -3,6 +3,9 @@ export default class Modal {
     this.modal = document.createElement("div");
     this.modal.classList.add("modal");
 
+    this.wrapper = document.createElement("div");
+    this.wrapper.classList.add("modal__wrapper");
+
     this.content = document.createElement("div");
     this.content.classList.add("modal__content");
 
@@ -10,8 +13,8 @@ export default class Modal {
     this.closeBtn.classList.add("modal__close");
     this.closeBtn.innerHTML = "&times;";
 
-    this.content.append(this.closeBtn);
-    this.modal.append(this.content);
+    this.wrapper.append(this.closeBtn, this.content);
+    this.modal.append(this.wrapper);
     document.body.append(this.modal);
 
     this.closeBtn.addEventListener("click", () => this.close());
