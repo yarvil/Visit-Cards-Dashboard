@@ -7,6 +7,8 @@ import Requests from "../src/helpers/Requests.js";
 import Form from "../src/components/forms/Form.js";
 import LoginForm from "../src/components/forms/LoginForm.js";
 import Auth from "../src/helpers/Auth.js";
+import FilterForm from "../src/components/forms/FilterForm.js";
+import Filter from "../src/components/filters/Filter.js";
 
 const dnd = new DragAndDrop(".visit-cards", ".card").init(); //DragAndDrop ініціалізація
 
@@ -48,3 +50,8 @@ loginBtn.addEventListener("click", () => {
 logoutBtn.addEventListener("click", () => {
   auth.logout();
 });
+
+//? Filter
+
+const filterCards = new Filter(".cards");
+console.log(filterCards);

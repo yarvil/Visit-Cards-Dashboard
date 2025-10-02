@@ -1,6 +1,8 @@
 export default class Form {
-  constructor() {
-    this.form = document.createElement("form");
+  constructor(selector) {
+    this.form = selector
+      ? document.querySelector(selector)
+      : document.createElement("form");
   }
   serialize() {
     const formData = new FormData(this.form);
@@ -12,8 +14,6 @@ export default class Form {
     this.form.addEventListener("submit", (e) => {
       e.preventDefault();
       const dataForm = this.serialize();
-      console.log(dataForm);
-
       callback(dataForm);
     });
   }
