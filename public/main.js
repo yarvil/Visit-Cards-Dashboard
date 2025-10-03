@@ -26,8 +26,8 @@ const loginBtn = document.querySelector("#btn-login");
 
 //? Создаємо екземпляри класів
 const api = new Api();
-const loginModal = new Modal(); //? Модальне вікно
-const auth = new Auth(loginModal); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
+const loginModal = new Modal("modal-login"); //? Модальне вікно
+const auth = new Auth(); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
 const token = auth.check();
 if (token) {
   api.getCards().then((cards) =>
@@ -81,33 +81,14 @@ logoutBtn.addEventListener("click", () => {
   auth.logout();
 });
 
-//? Filter
-
-const filterCards = new Filter(".cards");
-console.log(filterCards);
+//? Створення нової картки
 
 const visitOn = document.querySelector("#btn-new-visit");
-
-const visitModal = new Modal();
+const visitModal = new Modal("modal-cards");
 
 visitOn.addEventListener("click", () => {
   const visitForm = new VisitForm(api, visitModal);
 
   visitModal.setContent(visitForm.getForm());
   visitModal.open();
-
-  async function loadCards() {
-    try {
-      const cards = await api.getCards();
-      cards.forEach((card) => visitForm.renderCard(card));
-    } catch (err) {
-      console.error("Помилка при завантаженні карток:", err);
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    if (localStorage.getItem("token")) {
-      loadCards();
-    }
-  });
 });

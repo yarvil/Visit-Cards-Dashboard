@@ -300,7 +300,7 @@ select:focus {
   border-radius: 5px;
   padding: 5px 10px;
   border: 1px solid color(srgb 0 0 0 / 0.4);
-  height: 120px;
+  height: 100px;
   outline: none;
   resize: none;
 }
@@ -354,7 +354,14 @@ select:focus {
 .modal__content form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
+  color: #000000;
+  font-size: 16px;
+}
+.doctor-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   color: #000000;
   font-size: 16px;
 }

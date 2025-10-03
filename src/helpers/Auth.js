@@ -1,12 +1,10 @@
 "use strict";
 
 export default class Auth {
-  constructor(modal) {
-    this.modal = modal;
+  constructor() {
     this.loginBtn = document.getElementById("btn-login");
     this.newVisitBtn = document.getElementById("btn-new-visit");
     this.logoutBtn = document.getElementById("btn-logout");
-
     document.addEventListener("DOMContentLoaded", () => this.check());
   }
 
@@ -14,9 +12,6 @@ export default class Auth {
     const token = localStorage.getItem("token");
     if (token) {
       this.showContent();
-      if (this.modal) {
-        this.modal.close();
-      }
       return token;
     } else {
       this.showLoginBtn();
