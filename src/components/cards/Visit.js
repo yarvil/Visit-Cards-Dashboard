@@ -33,7 +33,6 @@ export default class Visit {
                 <span class="card__value">${this.data.fullname}</span>
                 <span class="card__label">Лікар:</span>
                 <span class="card__value">${doctorMap[this.data.doctor]}</span>
-                <div class="card__extra" hidden></div>
                 <span class="card__label">Мета візиту:</span>
                 <span class="card__value">${this.data.purpose}</span>
                 <span class="card__label">Опис візиту:</span>
@@ -41,6 +40,8 @@ export default class Visit {
                 <span class="card__label">Терміновість:</span>
                 <span class="card__value">${statusMap[this.data.status]}</span>
             </div>
+            <hr/>
+                <div class="card__extra card__grid" hidden></div>
             <div class="card__divider"></div>
             <div class="card__actions">
                 <button class="btn card__btn--toggle btn--blue">Показати більше</button>
