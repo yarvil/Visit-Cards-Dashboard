@@ -46,8 +46,6 @@ if (token) {
         default:
           card = new Visit(data, api);
       }
-      console.log(card);
-
       card.render();
     })
   );
