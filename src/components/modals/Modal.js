@@ -1,7 +1,7 @@
 export default class Modal {
-  constructor() {
+  constructor(modalName) {
     this.modal = document.createElement("div");
-    this.modal.classList.add("modal");
+    this.modal.classList.add("modal", modalName);
 
     this.wrapper = document.createElement("div");
     this.wrapper.classList.add("modal__wrapper");

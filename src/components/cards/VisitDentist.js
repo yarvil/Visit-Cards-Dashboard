@@ -1,11 +1,19 @@
-export default class VisitDentist {
-  render() {
-    const div = document.createElement("div");
-    div.innerHTML = `
-      <label>Біль у зубі: <input type="text" class="modal__field" name="toothache"></label>
-      <label>Кровоточивість ясен: <input type="text" class="modal__field" name="bleeding"></label>
-      <label>Дата останнього візиту: <input type="date" class="modal__field" name="lastVisit"></label>
-    `;
-    return div;
-  }
+import Visit from "./Visit.js";
+
+export default class VisitDentist extends Visit {
+    constructor(data, api) {
+        super(data, api);
+    }
+
+    render() {
+        const card = super.render();
+
+        const extraBlock = card.querySelector('.card__extra');
+        extraBlock.innerHTML = `
+            <span class="card__label">Дата останнього візиту:</span>
+            <span class="card__value">${this.data.lastVisit}</span>
+        `;
+
+        return card;
+    }
 }

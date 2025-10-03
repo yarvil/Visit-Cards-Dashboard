@@ -1,20 +1,25 @@
-export default class VisitCardiologist {
+import Visit from "./Visit.js";
+
+export default class VisitCardiologist extends Visit {
+    constructor(data, api) {
+        super(data, api); 
+    }
+
     render() {
-        const div = document.createElement("div");
-        div.innerHTML = `
-        <label>
-            Тиск:
-            <input type="text" class="modal__field" name="pressure">
-        </label>
-        <label>
-            Ритм серця: 
-            <input type="text" class="modal__field" name="heart">
-        </label>
-        <label>
-            Захворювання серця: 
-            <input type="text" class="modal__field" name="diseaseHeart">
-        </label>
+        const card = super.render();
+
+        const extraBlock = card.querySelector('.card__extra');
+        extraBlock.innerHTML = `
+            <span class="card__label">Тиск:</span>
+            <span class="card__value">${this.data.pressure}</span>
+            <span class="card__label">Індекс маси тіла:</span>
+            <span class="card__value">${this.data.bodyMassIndex}</span>
+            <span class="card__label">Перенесені захворювання серцево-судинної системи:</span>
+            <span class="card__value">${this.data.heartDisease}</span>
+            <span class="card__label">Вік:</span>
+            <span class="card__value">${this.data.age}</span>
         `;
-        return div;
+
+        return card;
     }
 }
