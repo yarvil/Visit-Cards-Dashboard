@@ -17,6 +17,7 @@ export default class Auth {
       if (this.modal) {
         this.modal.close();
       }
+      return token;
     } else {
       this.showLoginBtn();
     }
@@ -37,5 +38,6 @@ export default class Auth {
   logout() {
     localStorage.removeItem("token");
     this.check();
+    window.location.reload();
   }
 }

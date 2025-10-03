@@ -1,16 +1,11 @@
 "use strict";
 
 class DragAndDrop {
-  constructor(container, items) {
+  constructor(container) {
     this.container = document.querySelector(container);
-    this.item = document.querySelectorAll(items);
     this.draggedItem = null;
   }
   init() {
-    this.item.forEach((item) => {
-      item.setAttribute("draggable", true);
-    });
-
     this.container.addEventListener("dragstart", (event) => {
       this.draggedItem = event.target.closest(".card");
       this.draggedItem.classList.add("dragging");
