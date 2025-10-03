@@ -1,11 +1,19 @@
-export default class VisitTherapist {
-  render() {
-    const div = document.createElement("div");
-    div.innerHTML = `
-      <label>Скарги пацієнта: <input type="text" class="modal__field" name="complaints"></label>
-      <label>Температура: <input type="number" class="modal__field" name="temperature"></label>
-      
-    `;
-    return div;
-  }
+import Visit from "./Visit.js";
+
+export default class VisitTherapist extends Visit {
+    constructor(data, api) {
+        super(data, api);
+    }
+
+    render() {
+        const card = super.render();
+
+        const extraBlock = card.querySelector('.card__extra');
+        extraBlock.innerHTML = `
+            <span class="card__label">Вік:</span>
+            <span class="card__value">${this.data.age}</span>
+        `;
+
+        return card;
+    }
 }

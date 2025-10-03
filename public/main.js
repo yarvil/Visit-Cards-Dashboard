@@ -63,20 +63,23 @@ const visitOn = document.querySelector('#btn-new-visit');
 const visitModal = new Modal();
 
 visitOn.addEventListener('click', () => {
-  const visitForm = new VisitForm();
+  const visitForm = new VisitForm(api, visitModal);
 
   visitModal.setContent(visitForm.getForm());
   visitModal.open();
 
-  visitForm.setSubmitCallback((cardData) => {
-    api.createCard(cardData)
-      .then((data) => {
-        if (data) {
-          auth.renderCard(data);
-        }
-      })
-      .catch((err) => alert(err.message));
+async function loadCards() {
+try {
+  const cards = await api.getCards();
+  cards.forEach((card) => visitForm.renderCard(card));
+} catch (err) {
+  console.error("Помилка при завантаженні карток:", err);
+}
+}
 
-    visitModal.close();
-  });
+document.addEventListener("DOMContentLoaded", () => {
+if (localStorage.getItem("token")) {
+  loadCards();
+}
 });
+})
