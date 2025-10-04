@@ -74,10 +74,128 @@ export default class Visit {
     });
   }
 
-  addEditHandler(card) {
+addEditHandler(card) {
     const editBtn = card.querySelector(".card__btn--edit");
-    editBtn.addEventListener("click", () => {
-      alert(`Редагуємо картку пацієнта: ${this.data.fullname}`);
+
+    editBtn.addEventListener("click", async () => {
+      const mainBlock = card.querySelector(".card__main");
+      const extraBlock = card.querySelector(".card__extra");
+      const actionsBlock = card.querySelector(".card__actions");
+
+      mainBlock.style.display = "none";
+      extraBlock.style.display = "none";
+      actionsBlock.style.display = "none";
+
+      const form = document.createElement("form");
+      form.classList.add("edit-card-form");
+      form.innerHTML = `
+      <label>Пацієнт:</label>
+      <input class="modal__field" type="text" name="fullname" value="${this.data.fullname}" required />
+
+      <label>Лікар:</label>
+      <select class="modal__select" name="doctor" required>
+        <option value="">Оберіть лікаря:</option>
+        <option value="therapist" ${this.data.doctor === "therapist" ? "selected" : ""}>Терапевт</option>
+        <option value="dentist" ${this.data.doctor === "dentist" ? "selected" : ""}>Стоматолог</option>
+        <option value="cardiologist" ${this.data.doctor === "cardiologist" ? "selected" : ""}>Кардіолог</option>
+      </select>
+
+      <label>Мета візиту:</label>
+      <input class="modal__field" type="text" name="purpose" value="${this.data.purpose}" required />
+
+      <label>Опис візиту:</label>
+      <textarea class="modal__visit-desc" name="description" required>${this.data.description}</textarea>
+
+      <label>Терміновість:</label>
+      <select class="modal__select modal__select--status" name="status" required>
+        <option value="high" ${this.data.status === "high" ? "selected" : ""}>Невідкладна</option>
+        <option value="normal" ${this.data.status === "normal" ? "selected" : ""}>Пріоритетна</option>
+        <option value="low" ${this.data.status === "low" ? "selected" : ""}>Звичайна</option>
+      </select>
+
+      <div class="doctor-extra"></div>
+
+      <div class="modal__actions">
+        <button type="submit" class="btn btn--blue">Зберегти</button>
+        <button type="button" class="btn btn--red" id="cancel-edit">Скасувати</button>
+      </div>
+    `;
+
+      const extraBlockContainer = form.querySelector(".doctor-extra");
+
+      const renderExtraFields = (doctor) => {
+        switch (doctor) {
+          case "therapist":
+            extraBlockContainer.innerHTML = `<label>Вік: <input type="number" class="modal__field" name="age" value="${this.data.age || ""}"></label>`;
+            break;
+          case "dentist":
+            extraBlockContainer.innerHTML = `<label>Дата останнього візиту: <input type="date" class="modal__field" name="lastVisit" value="${this.data.lastVisit || ""}"></label>`;
+            break;
+          case "cardiologist":
+            extraBlockContainer.innerHTML = `
+            <label>Тиск: <input type="text" class="modal__field" name="pressure" value="${this.data.pressure || ""}"></label>
+            <label>Індекс маси тіла: <input type="text" class="modal__field" name="bodyMassIndex" value="${this.data.bodyMassIndex || ""}"></label>
+            <label>Перенесені захворювання серцево-судинної системи: <input type="text" class="modal__field" name="heartDisease" value="${this.data.heartDisease || ""}"></label>
+            <label>Вік: <input type="text" class="modal__field" name="age" value="${this.data.age || ""}"></label>
+          `;
+            break;
+          default:
+            extraBlockContainer.innerHTML = "";
+            break;
+        }
+      };
+
+      renderExtraFields(this.data.doctor);
+
+      form.querySelector('[name="doctor"]').addEventListener("change", (e) => {
+        renderExtraFields(e.target.value);
+      });
+
+      card.appendChild(form);
+
+      form.querySelector("#cancel-edit").addEventListener("click", () => {
+        form.remove();
+        mainBlock.style.display = "";
+        extraBlock.style.display = "";
+        actionsBlock.style.display = "";
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formData = Object.fromEntries(new FormData(form).entries());
+
+        for (let key in formData) {
+          if (!formData[key]) formData[key] = "";
+        }
+
+        try {
+          const updatedData = await this.api.updateCard(this.data.id, formData);
+          this.data = updatedData;
+
+          card.remove();
+
+          let updatedVisit;
+
+          switch (this.data.doctor) {
+            case "therapist":
+              updatedVisit = new VisitTherapist(this.data, this.api);
+              break;
+            case "dentist":
+              updatedVisit = new VisitDentist(this.data, this.api);
+              break;
+            case "cardiologist":
+              updatedVisit = new VisitCardiologist(this.data, this.api);
+              break;
+            default:
+              updatedVisit = new Visit(this.data, this.api);
+              break;
+          } 
+
+          this.render();
+        } catch (err) {
+          alert("Помилка при оновленні: " + err.message);
+        }
+      });
     });
   }
 
