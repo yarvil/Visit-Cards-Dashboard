@@ -221,8 +221,14 @@ select:focus {
   align-items: end;
   gap: 10px;
 }
+.card__grid--edit {
+  display: grid;
+  align-content: start;
+  align-items: end;
+  gap: 10px;
+}
 
-.card__details {
+.card__extra {
   margin-top: 10px;
 }
 
@@ -358,13 +364,13 @@ select:focus {
   color: #000000;
   font-size: 16px;
 }
-.doctor-extra {
+/* .doctor-extra {
   display: flex;
   flex-direction: column;
   gap: 10px;
   color: #000000;
   font-size: 16px;
-}
+} */
 
 .modal__content input[type="email"],
 .modal__content input[type="password"] {

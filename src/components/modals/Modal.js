@@ -26,7 +26,7 @@ export default class Modal {
   }
 
   open() {
-    document.body.style.overflow = "";
+    document.body.style.overflow = "hidden";
     this.modal.classList.add("modal--active");
   }
 

@@ -83,6 +83,7 @@ export default class Visit {
       const actionsBlock = card.querySelector(".card__actions");
       const divider = card.querySelector(".card__divider");
       const bottomCard = document.createElement("div");
+      card.setAttribute("draggable", false);
 
       mainBlock.style.display = "none";
       extraBlock.style.display = "none";
@@ -90,15 +91,15 @@ export default class Visit {
       divider.style.display = "none";
 
       const form = document.createElement("form");
-      form.classList.add("edit-card-form", "card__grid");
+      form.classList.add("edit-card-form", "card__grid--edit");
       form.id = "edit-form";
       form.innerHTML = `
-      <label class ="card__label">Пацієнт:</label>
+      <span class ="card__label">Пацієнт:</span>
       <input class="modal__field" type="text" name="fullname" value="${
         this.data.fullname
       }" required />
 
-      <label class ="card__label">Лікар:</label>
+      <span class ="card__label">Лікар:</span>
       <select class="modal__select" name="doctor" required>
         <option value="">Оберіть лікаря:</option>
         <option value="therapist" ${
@@ -112,17 +113,17 @@ export default class Visit {
         }>Кардіолог</option>
       </select>
 
-      <label class ="card__label">Мета візиту:</label>
+      <span class ="card__label">Мета візиту:</span>
       <input class="modal__field" type="text" name="purpose" value="${
         this.data.purpose
       }" required />
 
-      <label class ="card__label">Опис візиту:</label>
+      <span class ="card__label">Опис візиту:</span>
       <textarea class="modal__visit-desc" name="description" required>${
         this.data.description
       }</textarea>
 
-      <label class ="card__label">Терміновість:</label>
+      <span class ="card__label">Терміновість:</span>
       <select class="modal__select modal__select--status" name="status" required>
         <option value="high" ${
           this.data.status === "high" ? "selected" : ""
@@ -135,7 +136,7 @@ export default class Visit {
         }>Звичайна</option>
       </select>
 
-      <div class="doctor-extra"></div>
+      <div class="doctor-extra card__extra card__grid--edit"></div>
     `;
 
       bottomCard.innerHTML = `
@@ -153,29 +154,29 @@ export default class Visit {
 
         switch (doctor) {
           case "therapist":
-            extraBlockContainer.innerHTML = `<label class ="card__label">Вік: <input type="number" class="modal__field" name="age" value="${
+            extraBlockContainer.innerHTML = `<span class ="card__label">Вік: </span><input type="number" class="modal__field" name="age" value="${
               this.data.age || ""
-            }"></label>`;
+            }">`;
             break;
           case "dentist":
-            extraBlockContainer.innerHTML = `<label class ="card__label">Дата останнього візиту: <input type="date" class="modal__field" name="lastVisit" value="${
+            extraBlockContainer.innerHTML = `<span class ="card__label">Дата останнього візиту: </span><input type="date" class="modal__field" name="lastVisit" value="${
               this.data.lastVisit || ""
-            }"></label>`;
+            }">`;
             break;
           case "cardiologist":
             extraBlockContainer.innerHTML = `
-            <label class ="card__label">Тиск: <input type="text" class="modal__field" name="pressure" value="${
+            <span class ="card__label">Тиск: </span><input type="text" class="modal__field" name="pressure" value="${
               this.data.pressure || ""
-            }"></label>
-            <label class ="card__label">Індекс маси тіла: <input type="text" class="modal__field" name="bodyMassIndex" value="${
+            }">
+            <span class ="card__label">Індекс маси тіла: </span><input type="text" class="modal__field" name="bodyMassIndex" value="${
               this.data.bodyMassIndex || ""
-            }"></label>
-            <label class ="card__label">Перенесені захворювання серцево-судинної системи: <input type="text" class="modal__field" name="heartDisease" value="${
+            }">
+            <span class ="card__label">Перенесені захворювання серцево-судинної системи: </span><input type="text" class="modal__field" name="heartDisease" value="${
               this.data.heartDisease || ""
-            }"></label>
-            <label class ="card__label">Вік: <input type="text" class="modal__field" name="age" value="${
+            }">
+            <span class ="card__label">Вік: </span><input type="text" class="modal__field" name="age" value="${
               this.data.age || ""
-            }"></label>
+            }">
           `;
             break;
           default:
@@ -199,6 +200,7 @@ export default class Visit {
         actionsBlock.style.display = "";
         divider.style.display = "";
         bottomCard.remove();
+        card.setAttribute("draggable", true);
       });
 
       form.addEventListener("submit", async (e) => {
@@ -219,12 +221,21 @@ export default class Visit {
 
           switch (this.data.doctor) {
             case "therapist":
+              const { default: VisitTherapist } = await import(
+                "./VisitTherapist.js"
+              );
               updatedVisit = new VisitTherapist(this.data, this.api);
               break;
             case "dentist":
+              const { default: VisitDentist } = await import(
+                "./VisitDentist.js"
+              );
               updatedVisit = new VisitDentist(this.data, this.api);
               break;
             case "cardiologist":
+              const { default: VisitCardiologist } = await import(
+                "./VisitCardiologist.js"
+              );
               updatedVisit = new VisitCardiologist(this.data, this.api);
               break;
             default:
@@ -232,7 +243,7 @@ export default class Visit {
               break;
           }
 
-          this.render();
+          updatedVisit.render();
         } catch (err) {
           alert("Помилка при оновленні: " + err.message);
         }

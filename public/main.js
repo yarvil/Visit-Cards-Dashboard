@@ -28,7 +28,8 @@ const loginBtn = document.querySelector("#btn-login");
 const api = new Api();
 const loginModal = new Modal("modal-login"); //? Модальне вікно
 const auth = new Auth(); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
-const token = auth.check();
+const token = await auth.check();
+
 if (token) {
   api.getCards().then((cards) =>
     cards.forEach((data) => {
