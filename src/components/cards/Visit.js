@@ -9,6 +9,8 @@ export default class Visit {
     const card = document.createElement("div");
     card.classList.add("card");
     card.setAttribute("draggable", true);
+    const dashBoardTitle = document.querySelector(".dashboard__title");
+    dashBoardTitle.hidden = true;
 
     const doctorMap = {
       therapist: "Терапевт",
@@ -84,6 +86,7 @@ export default class Visit {
       const divider = card.querySelector(".card__divider");
       const bottomCard = document.createElement("div");
       card.setAttribute("draggable", false);
+      card.classList.add("no-hover");
 
       mainBlock.style.display = "none";
       extraBlock.style.display = "none";
@@ -95,13 +98,14 @@ export default class Visit {
       form.id = "edit-form";
       form.innerHTML = `
       <span class ="card__label">Пацієнт:</span>
-      <input class="modal__field" type="text" name="fullname" value="${
+      <input class="card__field field" type="text" name="fullname" value="${
         this.data.fullname
       }" required />
 
       <span class ="card__label">Лікар:</span>
-      <select class="modal__select" name="doctor" required>
+      <select class="card__select" name="doctor" required>
         <option value="">Оберіть лікаря:</option>
+        <hr/>
         <option value="therapist" ${
           this.data.doctor === "therapist" ? "selected" : ""
         }>Терапевт</option>
@@ -114,12 +118,12 @@ export default class Visit {
       </select>
 
       <span class ="card__label">Мета візиту:</span>
-      <input class="modal__field" type="text" name="purpose" value="${
+      <input class="card__field field" type="text" name="purpose" value="${
         this.data.purpose
       }" required />
 
       <span class ="card__label">Опис візиту:</span>
-      <textarea class="modal__visit-desc" name="description" required>${
+      <textarea class="modal__visit-desc field-area" name="description">${
         this.data.description
       }</textarea>
 
@@ -154,29 +158,29 @@ export default class Visit {
 
         switch (doctor) {
           case "therapist":
-            extraBlockContainer.innerHTML = `<span class ="card__label">Вік: </span><input type="number" class="modal__field" name="age" value="${
+            extraBlockContainer.innerHTML = `<span class ="card__label">Вік: </span><input type="number" class="card__field field" name="age" value="${
               this.data.age || ""
-            }">`;
+            }" required>`;
             break;
           case "dentist":
-            extraBlockContainer.innerHTML = `<span class ="card__label">Дата останнього візиту: </span><input type="date" class="modal__field" name="lastVisit" value="${
+            extraBlockContainer.innerHTML = `<span class ="card__label">Дата останнього візиту: </span><input type="date" class="card__field field" name="lastVisit" value="${
               this.data.lastVisit || ""
-            }">`;
+            }" required>`;
             break;
           case "cardiologist":
             extraBlockContainer.innerHTML = `
-            <span class ="card__label">Тиск: </span><input type="text" class="modal__field" name="pressure" value="${
+            <span class ="card__label">Тиск: </span><input type="text" class="card__field field" name="pressure" value="${
               this.data.pressure || ""
-            }">
-            <span class ="card__label">Індекс маси тіла: </span><input type="text" class="modal__field" name="bodyMassIndex" value="${
+            }" required>
+            <span class ="card__label">Індекс маси тіла: </span><input type="text" class="card__field field" name="bodyMassIndex" value="${
               this.data.bodyMassIndex || ""
-            }">
-            <span class ="card__label">Перенесені захворювання серцево-судинної системи: </span><input type="text" class="modal__field" name="heartDisease" value="${
+            }" required>
+            <span class ="card__label">Перенесені захворювання серцево-судинної системи: </span><input type="text" class="card__field field" name="heartDisease" value="${
               this.data.heartDisease || ""
-            }">
-            <span class ="card__label">Вік: </span><input type="text" class="modal__field" name="age" value="${
+            }" required>
+            <span class ="card__label">Вік: </span><input type="text" class="card__field field" name="age" value="${
               this.data.age || ""
-            }">
+            }" required>
           `;
             break;
           default:
@@ -201,6 +205,7 @@ export default class Visit {
         divider.style.display = "";
         bottomCard.remove();
         card.setAttribute("draggable", true);
+        card.classList.remove("no-hover");
       });
 
       form.addEventListener("submit", async (e) => {
@@ -253,18 +258,23 @@ export default class Visit {
 
   addDeleteHandler(card) {
     const closeBtn = card.querySelector(".card__close-btn");
+    const dashBoardTitle = document.querySelector(".dashboard__title");
+    const container = document.querySelector(".visit-cards");
     closeBtn.addEventListener("click", async () => {
       if (!this.api) {
         card.remove();
         return;
       }
       try {
-        console.log(this.data.id);
-
         await this.api.deleteCard(this.data.id);
         card.remove();
       } catch (err) {
         alert("Помилка видалення картки: " + err.message);
+      }
+      if (container.children.length === 0) {
+        console.log(container.children.length);
+
+        dashBoardTitle.hidden = false;
       }
     });
   }

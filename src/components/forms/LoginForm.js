@@ -11,13 +11,12 @@ export default class LoginForm extends Form {
     this.form.innerHTML = `
          <label>
             Email:
-            <input name="email" class="modal__field" type="email" required />
+            <input name="email" class="modal__field login__field field" type="email" required />
           </label>
           <label>
             Пароль:
-            <input name="password" class="modal__field" type="password" required />
+            <input name="password" class="modal__field login__field field" type="password" required />
           </label>
-          <div class="modal__actions">
             <button type="submit" class="btn btn-login btn--green">Увійти</button>
     `;
   }

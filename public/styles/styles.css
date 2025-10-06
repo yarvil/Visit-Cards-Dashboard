@@ -17,6 +17,51 @@ body {
   margin-inline: auto;
 }
 
+/* Forms and Inputs */
+
+.field {
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid color(srgb 0 0 0 / 0.4);
+  outline: none;
+  width: 100%;
+}
+
+.field:focus {
+  box-shadow: 0px 0px 10px rgb(0 255 243);
+}
+
+.login__field {
+  padding: 10px 12px;
+}
+
+.field-area {
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid color(srgb 0 0 0 / 0.4);
+  outline: none;
+  resize: none;
+}
+
+.field-area:focus {
+  box-shadow: 0px 0px 10px rgb(0 255 243);
+}
+
+select {
+  border-radius: 5px;
+  padding: 5px 10px;
+  outline: none;
+  border: 1px solid color(srgb 0 0 0 / 0.4);
+}
+
+select:focus {
+  box-shadow: 0px 0px 10px rgb(0 255 243);
+}
+
+label {
+  font-weight: 600;
+}
+
 /* Header */
 
 .header {
@@ -96,6 +141,10 @@ body {
   background-color: rgb(247, 19, 19);
 }
 
+.btn-login {
+  margin-top: 20px;
+}
+
 /* Панель з фильтром */
 
 .filter {
@@ -115,30 +164,11 @@ body {
   font-size: 18px;
 }
 
-.field {
-  border-radius: 5px;
-  padding: 5px 10px;
-  border: 1px solid color(srgb 0 0 0 / 0.4);
-  outline: none;
-}
-
 .filter__field:focus {
-  box-shadow: 0px 0px 10px rgb(0 255 243);
   width: 200px;
 }
 
-select {
-  border-radius: 5px;
-  padding: 5px 10px;
-  outline: none;
-  border: 1px solid color(srgb 0 0 0 / 0.4);
-}
-
-select:focus {
-  box-shadow: 0px 0px 10px rgb(0 255 243);
-}
-
-/* Дошка карток */
+/* Дошка карток, картки */
 
 .dashboard {
   padding-bottom: 30px;
@@ -172,7 +202,6 @@ select:focus {
   padding: 30px;
   position: relative;
   transition: 0.4s ease;
-  cursor: grab;
 }
 .dragging {
   opacity: 0.5;
@@ -180,7 +209,13 @@ select:focus {
 }
 
 .card:hover {
+  cursor: grab;
   transform: scale(1.03);
+}
+
+.card.no-hover:hover {
+  cursor: auto;
+  transform: none;
 }
 
 .card__close-btn {
@@ -200,7 +235,6 @@ select:focus {
 
 .card__close-icon:hover {
   color: rgb(197, 0, 0);
-  transform: scale(1.2);
 }
 
 .card__label {
@@ -245,6 +279,7 @@ select:focus {
 }
 
 /* Модальне вікно*/
+
 .modal {
   position: fixed;
   top: 0;
@@ -278,9 +313,10 @@ select:focus {
   animation: fadeIn 0.3s ease-out;
 }
 
-.modal__img {
-  object-fit: cover;
-  object-position: top center;
+.modal__extra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .modal__form {
@@ -290,29 +326,11 @@ select:focus {
 }
 
 .modal__field {
-  border-radius: 5px;
-  padding: 5px 10px;
-  border: 1px solid color(srgb 0 0 0 / 0.4);
-  width: 100%;
-  outline: none;
   margin-top: 10px;
 }
 
-.modal__field:focus {
-  box-shadow: 0px 0px 10px rgb(0 255 243);
-}
-
 .modal__visit-desc {
-  border-radius: 5px;
-  padding: 5px 10px;
-  border: 1px solid color(srgb 0 0 0 / 0.4);
   height: 100px;
-  outline: none;
-  resize: none;
-}
-
-.modal__visit-desc:focus {
-  box-shadow: 0px 0px 10px rgb(0 255 243);
 }
 
 .modal__actions {
@@ -320,12 +338,6 @@ select:focus {
   justify-content: space-between;
   margin-top: 20px;
 }
-
-[hidden] {
-  display: none;
-}
-
-/*! New */
 
 @keyframes fadeIn {
   from {
@@ -350,13 +362,6 @@ select:focus {
   color: #333;
 }
 
-.modal__content h2 {
-  margin-bottom: 20px;
-  font-size: 22px;
-  text-align: center;
-  color: #333;
-}
-
 .modal__content form {
   display: flex;
   flex-direction: column;
@@ -364,26 +369,7 @@ select:focus {
   color: #000000;
   font-size: 16px;
 }
-/* .doctor-extra {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: #000000;
-  font-size: 16px;
-} */
 
-.modal__content input[type="email"],
-.modal__content input[type="password"] {
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
-  width: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.2s;
-}
-
-.modal__content input:focus {
-  border-color: #4caf50;
-  outline: none;
+[hidden] {
+  display: none;
 }

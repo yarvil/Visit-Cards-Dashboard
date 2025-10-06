@@ -30,10 +30,10 @@ export default class VisitForm extends Form {
                 <option value="cardiologist">Кардіолог</option>
             </select>
             <label>Мета візиту:
-                <input class="modal__field" type="text" name="purpose" required>
+                <input class="modal__field field" type="text" name="purpose" required>
             </label>
             <label for="description">Короткий опис візиту:</label>
-            <textarea id="description" class="modal__visit-desc" name="description"></textarea>
+            <textarea id="description" class="modal__visit-desc field-area" name="description"></textarea>
             <select class="modal__select modal__select--status" name="status" required>
                 <option value="">Терміновість візиту:</option>
                 <hr/>
@@ -41,8 +41,8 @@ export default class VisitForm extends Form {
                 <option value="normal">Пріоритетна</option>
                 <option value="low">Звичайна</option>
             </select>
-            <label>Прізвище, імʼя, по-батькові: <input class="modal__field" type="text" name="fullname" required></label>
-            <div class="doctor-extra"></div>
+            <label>Прізвище, імʼя, по-батькові: <input class="modal__field field" type="text" name="fullname" required></label>
+            <div class="doctor-extra modal__extra"></div>
             <div class="modal__actions">
                 <button type="submit" class="btn modal__create-btn btn--blue">Cтворити</button>
                 <button class="btn modal__close-btn btn--red">Закрити</button>
@@ -59,17 +59,17 @@ export default class VisitForm extends Form {
 
       switch (doctorSelect.value) {
         case "therapist":
-          extraBlock.innerHTML = `<label>Вік: <input type="number" class="modal__field" name="age"></label>`;
+          extraBlock.innerHTML = `<label>Вік: <input type="number" class="modal__field field" name="age" required></label>`;
           break;
         case "dentist":
-          extraBlock.innerHTML = `<label>Дата останнього візиту: <input type="date" class="modal__field" name="lastVisit"></label>`;
+          extraBlock.innerHTML = `<label>Дата останнього візиту: <input type="date" class="modal__field field" name="lastVisit" required></label>`;
           break;
         case "cardiologist":
           extraBlock.innerHTML = `
-                        <label>Тиск: <input type="text" class="modal__field" name="pressure"></label>
-                        <label>Індекс маси тіла: <input type="text" class="modal__field" name="bodyMassIndex"></label>
-                        <label>Перенесені захворювання серцево-судинної системи: <input type="text" class="modal__field" name="heartDisease"></label>
-                        <label>Вік: <input type="text" class="modal__field" name="age"></label>
+                        <label>Тиск: <input type="text" class="modal__field field" name="pressure" required></label>
+                        <label>Індекс маси тіла: <input type="text" class="modal__field field" name="bodyMassIndex" required></label>
+                        <label>Перенесені захворювання серцево-судинної системи: <input type="text" class="modal__field field" name="heartDisease" required></label>
+                        <label>Вік: <input type="text" class="modal__field field" name="age" required></label>
                     `;
           break;
         default:
