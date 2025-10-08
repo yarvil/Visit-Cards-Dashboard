@@ -1,7 +1,10 @@
 export default class Visit {
-  constructor(data, api) {
+  constructor(data, api, allCards, filter, filterForm) {
     this.data = data;
     this.api = api;
+    this.allCards = allCards;
+    this.filter = filter;
+    this.filterForm = filterForm;
   }
 
   render() {
@@ -42,6 +45,10 @@ export default class Visit {
                 <span class="card__value">${this.data.description}</span>
                 <span class="card__label">Терміновість:</span>
                 <span class="card__value">${statusMap[this.data.status]}</span>
+                <span class="card__label">Статус:</span>
+                <span class="card__value">${
+                  this.data.isDone ? "Завершено" : "Відкрито"
+                }</span>
             </div>
                 <div class="card__extra card__grid" hidden></div>
             <div class="card__divider"></div>
@@ -140,6 +147,12 @@ export default class Visit {
         }>Звичайна</option>
       </select>
 
+      <span class="card__label">Статус:
+      <input type="checkbox" name="isDone" ${
+        this.data.isDone ? "checked" : ""
+      } /> 
+      </span>
+      
       <div class="doctor-extra card__extra card__grid--edit"></div>
     `;
 
@@ -211,6 +224,7 @@ export default class Visit {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const formData = Object.fromEntries(new FormData(form).entries());
+        formData.isDone = formData.isDone === "on" ? true : false;
 
         for (let key in formData) {
           if (!formData[key]) formData[key] = "";
@@ -226,29 +240,57 @@ export default class Visit {
 
           switch (this.data.doctor) {
             case "therapist":
-              const { default: VisitTherapist } = await import(
-                "./VisitTherapist.js"
+              updatedVisit = new (await import("./VisitTherapist.js")).default(
+                this.data,
+                this.api,
+                this.allCards,
+                this.filter
               );
-              updatedVisit = new VisitTherapist(this.data, this.api);
               break;
             case "dentist":
-              const { default: VisitDentist } = await import(
-                "./VisitDentist.js"
+              updatedVisit = new (await import("./VisitDentist.js")).default(
+                this.data,
+                this.api,
+                this.allCards,
+                this.filter
               );
-              updatedVisit = new VisitDentist(this.data, this.api);
               break;
             case "cardiologist":
-              const { default: VisitCardiologist } = await import(
-                "./VisitCardiologist.js"
-              );
-              updatedVisit = new VisitCardiologist(this.data, this.api);
+              updatedVisit = new (
+                await import("./VisitCardiologist.js")
+              ).default(this.data, this.api, this.allCards, this.filter);
               break;
             default:
-              updatedVisit = new Visit(this.data, this.api);
+              updatedVisit = new Visit(
+                this.data,
+                this.api,
+                this.allCards,
+                this.filter
+              );
               break;
           }
+          const newElement = updatedVisit.render();
+          const currentFilterData = this.filterForm
+            ? this.filterForm.getCurrentFilterData()
+            : this.filter.currentFilter;
 
-          updatedVisit.render();
+          newElement.style.display =
+            this.filter &&
+            this.filter.isCardVisible &&
+            this.filter.isCardVisible(this.data)
+              ? ""
+              : "none";
+
+          const index = this.allCards.findIndex(
+            (c) => c.data.id === this.data.id
+          );
+          if (index !== -1) {
+            this.allCards[index] = { element: newElement, data: this.data };
+          }
+
+          if (this.filter && this.filter.applyFilter && currentFilterData) {
+            this.filter.applyFilter(currentFilterData);
+          }
         } catch (err) {
           alert("Помилка при оновленні: " + err.message);
         }
@@ -272,9 +314,13 @@ export default class Visit {
         alert("Помилка видалення картки: " + err.message);
       }
       if (container.children.length === 0) {
-        console.log(container.children.length);
-
         dashBoardTitle.hidden = false;
+      }
+      const currentFilterData = this.filterForm
+        ? this.filterForm.getCurrentFilterData()
+        : this.filter.currentFilter;
+      if (this.filter && this.filter.applyFilter && currentFilterData) {
+        this.filter.applyFilter(currentFilterData);
       }
     });
   }

@@ -5,10 +5,13 @@ import VisitDentist from "../cards/VisitDentist.js";
 import VisitTherapist from "../cards/VisitTherapist.js";
 
 export default class VisitForm extends Form {
-  constructor(api, modal) {
+  constructor(api, modal, allCards, filter, filterForm) {
     super();
     this.api = api;
     this.modal = modal;
+    this.allCards = allCards;
+    this.filter = filter;
+    this.filterForm = filterForm;
     this.form.classList.add("visit-form");
 
     this.render();
@@ -41,6 +44,9 @@ export default class VisitForm extends Form {
                 <option value="normal">Пріоритетна</option>
                 <option value="low">Звичайна</option>
             </select>
+            <label>Статус візиту: 
+                <input type="checkbox" name="isDone"> 
+            </label>
             <label>Прізвище, імʼя, по-батькові: <input class="modal__field field" type="text" name="fullname" required></label>
             <div class="doctor-extra modal__extra"></div>
             <div class="modal__actions">
@@ -89,29 +95,43 @@ export default class VisitForm extends Form {
   async createCard(formData) {
     try {
       //! Відправляємо дані на сервер і отримуємо картку з id
+      formData.isDone = formData.isDone === "on" ? true : false;
       const createdCardData = await this.api.createCard(formData);
 
       //! Створюємо клас картки відповідно до лікаря
       let card;
       switch (createdCardData.doctor) {
         case "therapist":
-          card = new VisitTherapist(createdCardData, this.api);
+          card = new VisitTherapist(createdCardData, this.api, this.filter);
           break;
         case "dentist":
-          card = new VisitDentist(createdCardData, this.api);
+          card = new VisitDentist(createdCardData, this.api, this.filter);
           break;
         case "cardiologist":
-          card = new VisitCardiologist(createdCardData, this.api);
+          card = new VisitCardiologist(createdCardData, this.api, this.filter);
           break;
         default:
-          card = new Visit(createdCardData, this.api);
+          card = new Visit(createdCardData, this.api, this.filter);
       }
 
       //! Рендеримо картку на екрані
-      card.render();
+      const element = card.render();
+      const currentFilterData = this.filterForm
+        ? this.filterForm.getCurrentFilterData()
+        : this.filter.currentFilter;
 
-      //! Закриваємо модалку
+      element.style.display =
+        this.filter &&
+        this.filter.isCardVisible &&
+        this.filter.isCardVisible(createdCardData)
+          ? ""
+          : "none";
+      this.allCards.push({ element, data: createdCardData });
+
       if (this.modal) this.modal.close();
+      if (this.filter && this.filter.applyFilter && currentFilterData) {
+        this.filter.applyFilter(currentFilterData);
+      }
     } catch (err) {
       console.error("Помилка створення картки:", err);
       alert("Не вдалося створити картку. Спробуйте ще раз.");

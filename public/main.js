@@ -29,27 +29,53 @@ const api = new Api();
 const loginModal = new Modal("modal-login"); //? Модальне вікно
 const auth = new Auth(); //? Аутентифікація, перевірка чи користувач залогінен чи ні (пошук ТОКЕНА в localStorage), видаляє токен при логауті
 const token = await auth.check();
+let allCards = [];
+
+const dashBoardTitle = document.querySelector(".dashboard__title");
+dashBoardTitle.dataset.originalText = dashBoardTitle.textContent;
+
+const filter = new Filter(allCards);
+const filterForm = new FilterForm((filterData) => {
+  filter.applyFilter(filterData);
+});
 
 if (token) {
-  api.getCards().then((cards) =>
-    cards.forEach((data) => {
-      let card;
-      switch (data.doctor) {
-        case "therapist":
-          card = new VisitTherapist(data, api);
-          break;
-        case "dentist":
-          card = new VisitDentist(data, api);
-          break;
-        case "cardiologist":
-          card = new VisitCardiologist(data, api);
-          break;
-        default:
-          card = new Visit(data, api);
-      }
-      card.render();
-    })
-  );
+  api.getCards().then((cards) => {
+    if (cards.length === 0) {
+      dashBoardTitle.hidden = false;
+    } else {
+      dashBoardTitle.hidden = true;
+      cards.forEach((data) => {
+        let card;
+        switch (data.doctor) {
+          case "therapist":
+            card = new VisitTherapist(data, api, allCards, filter, filterForm);
+            break;
+          case "dentist":
+            card = new VisitDentist(data, api, allCards, filter, filterForm);
+            break;
+          case "cardiologist":
+            card = new VisitCardiologist(
+              data,
+              api,
+              allCards,
+              filter,
+              filterForm
+            );
+            break;
+          default:
+            card = new Visit(data, api, allCards, filter, filterForm);
+        }
+        const element = card.render();
+        const currentFilterData = filterForm.getCurrentFilterData();
+        element.style.display =
+          filter && filter.isCardVisible && filter.isCardVisible(data)
+            ? ""
+            : "none";
+        allCards.push({ element, data });
+      });
+    }
+  });
 }
 
 //? Обробник подій вішаємо на кнопку логіна.
@@ -86,7 +112,13 @@ const visitOn = document.querySelector("#btn-new-visit");
 const visitModal = new Modal("modal-cards");
 
 visitOn.addEventListener("click", () => {
-  const visitForm = new VisitForm(api, visitModal);
+  const visitForm = new VisitForm(
+    api,
+    visitModal,
+    allCards,
+    filter,
+    filterForm
+  );
 
   visitModal.setContent(visitForm.getForm());
   visitModal.open();
