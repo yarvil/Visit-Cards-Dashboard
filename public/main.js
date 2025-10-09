@@ -1,6 +1,6 @@
 "use strict";
 
-import Api, { API_URL } from "./src/constants/api.jsgi";
+import Api, { API_URL } from "./src/constants/api.js";
 import Modal from "./src/components/modals/Modal.js";
 import DragAndDrop from "./src/helpers/DragAndDrop.js";
 import Requests from "./src/helpers/Requests.js";
