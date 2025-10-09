@@ -81,7 +81,6 @@ export default class Filter {
       show &= data.status === this.currentFilter.priority;
     }
 
-    console.log("isCardVisible result for data:", data, "is:", show);
     return show;
   }
 }
