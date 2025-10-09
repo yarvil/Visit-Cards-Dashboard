@@ -37,9 +37,7 @@ body {
 
 .field-area {
   border-radius: 5px;
-  /* padding: 5px 10px; */
-  padding-block: 5px;
-  padding-right: 60px;
+  padding: 5px 10px;
   border: 1px solid color(srgb 0 0 0 / 0.4);
   outline: none;
   resize: none;
@@ -47,6 +45,12 @@ body {
 
 .field-area:focus {
   box-shadow: 0px 0px 10px rgb(0 255 243);
+}
+
+.form-field {
+  display: grid;
+  align-content: start;
+  align-items: end;
 }
 
 select {
@@ -261,7 +265,6 @@ label {
   display: grid;
   align-content: start;
   align-items: end;
-  gap: 10px;
 }
 
 .card__extra {
@@ -367,7 +370,6 @@ label {
 .modal__content form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   color: #000000;
   font-size: 16px;
 }

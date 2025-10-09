@@ -184,9 +184,9 @@ export default class Visit {
         </div>
         <div class="form-field">
           <span class="card__label">Статус:</span>
-          <input type="checkbox" name="isDone" ${
-            this.data.isDone ? "checked" : ""
-          } /> Завершено
+         <label><input type="checkbox" name="isDone" ${
+           this.data.isDone ? "checked" : ""
+         } /> Завершено</label> 
           <span class="error-message" data-field="isDone"></span>
         </div>
         <div class="doctor-extra card__extra card__grid--edit"></div>
