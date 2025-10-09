@@ -5,7 +5,7 @@ export default class Validator {
     if (
       !formData.fullname ||
       formData.fullname.length < 2 ||
-      !/^[a-zA-Zа-яА-Я\s\-\']+$/.test(formData.fullname)
+      !/^[a-zA-Zа-яА-ЯёЁїЇєЄіІґҐ\s'-]+$/.test(formData.fullname.trim())
     ) {
       errors.fullname =
         "ПІБ повинно містити щонайменше 2 символи і лише літери, пробіли, дефіси або апострофи.";
