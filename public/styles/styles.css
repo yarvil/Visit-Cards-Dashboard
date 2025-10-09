@@ -37,7 +37,9 @@ body {
 
 .field-area {
   border-radius: 5px;
-  padding: 5px 10px;
+  /* padding: 5px 10px; */
+  padding-block: 5px;
+  padding-right: 60px;
   border: 1px solid color(srgb 0 0 0 / 0.4);
   outline: none;
   resize: none;
@@ -372,4 +374,11 @@ label {
 
 [hidden] {
   display: none;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  min-height: 16px;
+  margin-top: 4px;
 }

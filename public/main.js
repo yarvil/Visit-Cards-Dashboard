@@ -1,19 +1,19 @@
 "use strict";
 
-import Api, { API_URL } from "../src/constants/api.js";
-import Modal from "../src/components/modals/Modal.js";
-import DragAndDrop from "../src/helpers/DragAndDrop.js";
-import Requests from "../src/helpers/Requests.js";
-import Form from "../src/components/forms/Form.js";
-import LoginForm from "../src/components/forms/LoginForm.js";
-import Auth from "../src/helpers/Auth.js";
-import FilterForm from "../src/components/forms/FilterForm.js";
-import Filter from "../src/components/filters/Filter.js";
-import VisitForm from "../src/components/forms/VisitForm.js";
-import Visit from "../src/components/cards/Visit.js";
-import VisitCardiologist from "../src/components/cards/VisitCardiologist.js";
-import VisitTherapist from "../src/components/cards/VisitTherapist.js";
-import VisitDentist from "../src/components/cards/VisitDentist.js";
+import Api, { API_URL } from "./src/constants/api.js";
+import Modal from "./src/components/modals/Modal.js";
+import DragAndDrop from "./src/helpers/DragAndDrop.js";
+import Requests from "./src/helpers/Requests.js";
+import Form from "./src/components/forms/Form.js";
+import LoginForm from "./src/components/forms/LoginForm.js";
+import Auth from "./src/helpers/Auth.js";
+import FilterForm from "./src/components/forms/FilterForm.js";
+import Filter from "./src/components/filters/Filter.js";
+import VisitForm from "./src/components/forms/VisitForm.js";
+import Visit from "./src/components/cards/Visit.js";
+import VisitCardiologist from "./src/components/cards/VisitCardiologist.js";
+import VisitTherapist from "./src/components/cards/VisitTherapist.js";
+import VisitDentist from "./src/components/cards/VisitDentist.js";
 
 const dnd = new DragAndDrop(".visit-cards").init(); //DragAndDrop ініціалізація
 
